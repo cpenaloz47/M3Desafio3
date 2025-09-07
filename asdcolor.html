@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Teclas y un solo div extra</title>
+</head>
+<body>
+  <h2>ASD → cambian el cuadro principal | QWE → crea y colorea un cuadro extra</h2>
+
+  <div id="key" style="width:200px; height:200px; background-color:white; border:2px solid black; margin-bottom:20px;"></div>
+  <div id="extra-container" style="display:flex; gap:10px; flex-wrap:wrap;"></div>
+
+  <script>
+    // Colores para el div principal (A,S,D)
+    const coloresKey = {
+      a: "pink",    
+      s: "orange",  
+      d: "skyblue"  
+    };
+
+    // Colores para el único div extra (Q,W,E)
+    const coloresExtra = {
+      q: "purple", 
+      w: "gray",   
+      e: "brown"   
+    };
+
+    let colorActual = "white";    
+    let extraColor = null;      
+    let extraDiv = null;         
+
+    const divKey = document.getElementById("key");
+    const extraContainer = document.getElementById("extra-container");
+
+    document.addEventListener("keydown", (event) => {
+      const tecla = event.key.toLowerCase();
+
+      if (tecla in coloresKey) {
+        colorActual = coloresKey[tecla];
+        divKey.style.backgroundColor = colorActual;
+      }
+      if (tecla in coloresExtra) {
+        extraColor = coloresExtra[tecla];
+
+        if (!extraDiv) {
+          extraDiv = document.createElement("div");
+          extraDiv.id = "extra";
+          extraDiv.style.width = "200px";
+          extraDiv.style.height = "200px";
+          extraDiv.style.backgroundColor = extraColor;
+          extraDiv.style.border = "2px solid black";
+          extraContainer.appendChild(extraDiv);
+        } else {
+             extraDiv.style.backgroundColor = extraColor;
+        }
+      }
+    });
+  </script>
+</body>
+</html>
